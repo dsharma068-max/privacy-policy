@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy - WIFICAMNVR</title>
+  <style>
+    :root { color-scheme: dark light; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+      line-height: 1.65;
+      color: #dce8e8;
+      background: #0b1c22;
+    }
+    h1 { color: #7fc7c0; margin-bottom: 4px; }
+    h2 { color: #9cb7b2; margin-top: 28px; font-size: 1.15rem; }
+    .meta { color: #9cb7b2; font-size: 0.95rem; margin-bottom: 24px; }
+    .card {
+      background: #16323a;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 18px 0;
+    }
+    a { color: #7fc7c0; }
+    li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy &mdash; WIFICAMNVR</h1>
+  <p class="meta">Effective date: 25 December 2026 &bull; Developer: Deepak Sharma</p>
+
+  <div class="card">
+    <strong>Summary:</strong> WIFICAMNVR collects <strong>no</strong> user data on developer servers.
+    It has no analytics, no ads, and no crash-reporting SDK. All camera streams, AI detection, and
+    recordings stay on your device unless you explicitly configure your own upload destination.
+  </div>
+
+  <h2>1. Data the developer collects</h2>
+  <p><strong>None.</strong> WIFICAMNVR operates no developer backend server and does not collect, sell,
+    or share personal information, analytics, device identifiers, or advertising data.</p>
+
+  <h2>2. Data handled on your device</h2>
+  <ul>
+    <li><strong>Camera streams:</strong> Video (and audio, if sent by your camera) is received from IP
+      cameras you configure, decoded locally, analyzed on-device using OpenCV and MediaPipe Tasks Vision,
+      and displayed or recorded at your request.</li>
+    <li><strong>Recordings:</strong> Saved locally on your device (for example
+      <code>Movies/Wificamnvr</code> via MediaStore, a folder you pick, or the app's private queue until
+      uploaded).</li>
+    <li><strong>Optional uploads:</strong> Happen <em>only</em> if you explicitly enable and configure
+      your own Google Drive account, a SAF cloud folder, your WebDAV server, or your own VPS.</li>
+    <li><strong>Credentials &amp; settings:</strong> Stored only on this device. Camera passwords are
+      encrypted using the Android Keystore.</li>
+    <li><strong>Settings password:</strong> Stored only as a salted PBKDF2-HMAC-SHA256 hash locally.</li>
+    <li><strong>Biometrics:</strong> Used exclusively through Android's system
+      <code>BiometricPrompt</code> to authorize a settings-password reset. WIFICAMNVR never reads or
+      stores biometric data.</li>
+  </ul>
+
+  <h2>3. Permissions and why they are used</h2>
+  <ul>
+    <li><strong>Internet, network/Wi-Fi state, <code>ACCESS_LOCAL_NETWORK</code>, Wi-Fi multicast:</strong>
+      discover and connect to IP cameras on your LAN and optional upload servers you configure.</li>
+    <li><strong>Foreground service (<code>connectedDevice</code>), wake lock, boot completed:</strong>
+      keep 24/7 monitoring and recording active in the background and resume after device restart or app update.</li>
+    <li><strong>Silent ongoing notification:</strong> required by Android for the foreground service.
+      No runtime notification permission (<code>POST_NOTIFICATIONS</code>) is requested and no alerts are shown.</li>
+    <li><strong>Biometric (<code>USE_BIOMETRIC</code>):</strong> system prompt for settings-password reset.</li>
+  </ul>
+
+  <h2>4. Data retention and deletion</h2>
+  <p>You can delete individual clips or clear all recordings inside the app or from device storage.
+    Automatic ring-buffer retention deletes older clips according to your storage-limit and keep-days
+    settings. Uninstalling the app removes all app-private data, credentials, and settings.</p>
+
+  <h2>5. Sharing</h2>
+  <p>Data leaves your device only to destinations you explicitly configure (Google Drive, WebDAV, SAF
+    folder, or self-hosted VPS), which are governed by those services' own terms and privacy policies.</p>
+
+  <h2>6. Security</h2>
+  <ul>
+    <li>HTTPS is strictly enforced for Google API domains (<code>google.com</code>,
+      <code>googleapis.com</code>, <code>gstatic.com</code>).</li>
+    <li>Local IP cameras may use plain RTSP/HTTP protocols on your private LAN.</li>
+    <li>Cloud backup and device-to-device transfer exclude app preferences, databases, and private files.</li>
+  </ul>
+
+  <h2>7. Children</h2>
+  <p>WIFICAMNVR is a general-purpose security utility and is not directed at children.</p>
+
+  <h2>8. Changes</h2>
+  <p>Updates to this policy are published with app releases.</p>
+
+  <h2>9. Contact</h2>
+  <p>Developer: Deepak Sharma<br>
+    <em>(Replace with your public support email address before publishing on Google Play.)</em></p>
+</body>
+</html>
